@@ -61,7 +61,10 @@ button{font:inherit;cursor:pointer}
 @keyframes pop{0%{opacity:.3}100%{opacity:1}}
 .bob{animation:bob 5s ease-in-out infinite;transform-box:fill-box}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
-.ctrls{display:flex;flex-wrap:wrap;gap:12px}
+.ctrls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.speed{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(15px,1.1vw,18px);margin-left:6px}
+.speed input{width:clamp(110px,10vw,170px);accent-color:var(--new)}
+.speed b{min-width:4.2em;font-variant-numeric:tabular-nums}
 .btn{border:0;border-radius:999px;padding:.6em 1.15em;min-height:48px;font-weight:700;font-size:clamp(16px,1.25vw,21px);background:var(--foam);color:var(--ink);transition:transform .12s,background .2s}
 .btn:hover{background:#fff}
 .btn:active{transform:scale(.96)}
@@ -182,8 +185,7 @@ button{font:inherit;cursor:pointer}
     <p class="kick">A thought experiment from ancient Greece</p>
     <h2>The Ship of Theseus</h2>
     <p class="lede">The hero Theseus sailed home to Athens, and the people kept his ship in the harbor for centuries. Every time a plank rotted or a sail wore out, they swapped in a new one.</p>
-    <p class="ask step">Raise your hand when it stops being the same ship.</p>
-    <div class="meter step" data-g="c" aria-live="polite">
+    <div class="meter step" data-g="c" data-fn="anim" aria-live="polite">
       <div class="bars">
         <div class="m"><div class="row"><span>Original parts</span><b id="pct">100%</b></div><div class="track"><div class="fill" id="fill"></div></div></div>
         <div class="m"><div class="row"><span>New parts</span><b id="pct2">0%</b></div><div class="track"><div class="fill nw" id="fill2"></div></div></div>
@@ -194,9 +196,9 @@ button{font:inherit;cursor:pointer}
   <div class="stack">
     <div class="ship" data-ship="theseus"></div>
     <div class="ctrls step" data-g="c">
-      <button class="btn hot" id="one">Replace a part</button>
-      <button class="btn" id="all">Replace them all</button>
+      <button class="btn hot" id="play">Pause</button>
       <button class="btn ghost" id="reset1">Start over</button>
+      <label class="speed"><span>Speed</span><input type="range" id="speed" min="0.5" max="5" step="0.5" value="2" aria-label="Parts replaced per second"><b id="speedv">2 / sec</b></label>
     </div>
   </div>
 </section>
@@ -379,9 +381,18 @@ function paint(){
   cnt.textContent=done===tPlanks.length?`All ${done} parts replaced. Same ship?`:`${done} of ${tPlanks.length} parts replaced`;
 }
 function swap(){if(done<tPlanks.length){tPlanks[order[done]].classList.add('new');done++;paint()}}
-document.getElementById('one').onclick=()=>{clearInterval(timer);swap()};
-document.getElementById('all').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{swap();if(done>=tPlanks.length)clearInterval(timer)},140)};
-document.getElementById('reset1').onclick=()=>{clearInterval(timer);done=0;tPlanks.forEach(p=>p.classList.remove('new'));paint()};
+/* Auto-replace: starts when the meter is revealed (→), speed set by the slider */
+const pb=document.getElementById('play'),sp=document.getElementById('speed'),spv=document.getElementById('speedv');
+let playing=false;
+function resetShip(){done=0;tPlanks.forEach(p=>p.classList.remove('new'));paint()}
+function stopAnim(){playing=false;clearInterval(timer);pb.textContent=done>=tPlanks.length?'Replay':'Play'}
+function schedule(){clearInterval(timer);timer=setInterval(()=>{swap();if(done>=tPlanks.length)stopAnim()},1000/+sp.value)}
+function playAnim(){if(done>=tPlanks.length)resetShip();playing=true;pb.textContent='Pause';schedule()}
+function setAnim(on){if(on)playAnim();else{stopAnim();resetShip();pb.textContent='Pause'}}
+pb.onclick=()=>playing?stopAnim():playAnim();
+document.getElementById('reset1').onclick=()=>{resetShip();playAnim()};
+sp.oninput=()=>{spv.textContent=(+sp.value)+' / sec';if(playing)schedule()};
+sp.onchange=()=>sp.blur();
 paint();
 
 /* Slide 3: rebuild + vote */
@@ -408,7 +419,7 @@ const IDS=[
 const pl=document.getElementById('planks');
 pl.innerHTML=IDS.map(l=>`<p class="plank step">${l.map(([t,n])=>n?`<b>${t}</b>`:t).join('')}</p>`).join('');
 const idSlide=pl.closest('.slide');
-const FN={year:setYear};
+const FN={year:setYear,anim:setAnim};
 function setStep(x,on){x.classList.toggle('shown',on);if(x.dataset.fn)FN[x.dataset.fn](on)}
 function grp(sl,h){const g=h.dataset.g;return g?[...sl.querySelectorAll(`[data-g="${g}"]`)]:[h]}
 function stepNext(sl){const h=sl.querySelector('.step:not(.shown),.act:not(.shown)');if(!h)return false;grp(sl,h).forEach(x=>setStep(x,true));return true}
@@ -439,6 +450,7 @@ document.getElementById('next').onclick=next;
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const onBtn=e.target.closest&&e.target.closest('button');
+  if(e.target.type==='range')e.target.blur();
   if(onBtn&&(e.key===' '||e.key==='Enter'))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
