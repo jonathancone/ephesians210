@@ -443,11 +443,19 @@ const dots=document.getElementById('dots'),count=document.getElementById('count'
 dots.innerHTML=slides.map(()=>'<i></i>').join('');
 const di=[...dots.children];
 let cur=-1;
+/* Slide 7: lay the identity planks down on their own, about one a second */
+let plankTimer=null;
+function autoPlanks(){
+  clearInterval(plankTimer);
+  const sl=slides[cur];if(!sl.classList.contains('identity'))return;
+  plankTimer=setInterval(()=>{const p=sl.querySelector('.plank.step:not(.shown)');if(!p||slides[cur]!==sl){clearInterval(plankTimer);return}setStep(p,true)},1000);
+}
 function go(n){
   n=Math.max(0,Math.min(slides.length-1,n));
   slides.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('back',i<n);s.inert=i!==n});
   di.forEach((d,i)=>d.classList.toggle('on',i===n));
   cur=n;count.textContent=`${n+1} / ${slides.length}`;
+  autoPlanks();
   const light=slides[n].dataset.bg==='light';
   document.querySelector('.nav').style.color=light?'#14202e':'#f5f1e8';
   di.forEach(d=>d.style.background=d.classList.contains('on')?'':(light?'rgba(20,32,46,.3)':'rgba(245,241,232,.4)'));
