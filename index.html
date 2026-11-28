@@ -87,7 +87,7 @@ button{font:inherit;cursor:pointer}
 [data-ship="b"].shown .hullset{opacity:1;transform:none}
 [data-ship="b"].shown .pile{opacity:0;transform:translateY(30px)}
 .votehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
 .card{background:rgba(245,241,232,.1);border:2px solid rgba(245,241,232,.35);border-radius:22px;padding:clamp(18px,2vw,32px);display:grid;align-content:start;gap:.5em;min-height:clamp(180px,30vh,340px);text-align:left;color:var(--foam)}
 .card .q{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(22px,2vw,34px);line-height:1.05}
 .flip{position:relative;background:var(--foam);color:var(--ink);border-color:var(--foam)}
@@ -224,7 +224,8 @@ button{font:inherit;cursor:pointer}
     <p class="lede" style="max-width:44ch">Somebody has to settle which ship is the real one. Who should it be?</p>
   </div>
   <div class="cards">
-    <div class="card"><span class="q">The crowd</span><span>Whichever one most people say it is.</span></div>
+    <div class="card"><span class="q">Majority rules</span><span>Whichever one most people say it is.</span></div>
+    <div class="card"><span class="q">Everyone decides for themselves</span><span>It’s whatever each person thinks it is.</span></div>
     <div class="card"><span class="q">The planks</span><span>Whichever one has the original wood.</span></div>
     <div class="card"><span class="q">The ship</span><span>If it could talk, it would pick for itself.</span></div>
     <div class="card flip act" id="builder"><span class="back" aria-hidden="true">?</span><span class="front"><span class="q">The builder</span><span>The one who made it, named it, and knows what it's for.</span></span></div>
