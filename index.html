@@ -245,9 +245,10 @@ button{font:inherit;cursor:pointer}
   <div class="stack">
     <h2>You're a ship too</h2>
     <p class="lede">We try to build who we are out of planks like these. But planks keep getting swapped out.</p>
-    <div class="ask step" data-g="y" id="yearnote">Your identity doesn’t come from your planks.<span class="ask-sub">If it did, you’d be a different person every year.</span></div>
+    <span class="step" data-fn="flip" aria-hidden="true"></span>
+    <div class="ask step" id="yearnote">Your identity doesn’t come from your planks.<span class="ask-sub">If it did, you’d be a different person every year.</span></div>
   </div>
-  <div class="ship act" data-g="y" data-fn="year" data-ship="you"></div>
+  <div class="ship" data-ship="you"></div>
 </section>
 
 <section class="slide sea" data-bg="dark">
@@ -410,7 +411,11 @@ const bShip=document.querySelector('[data-ship="b"]');
 const yShip=document.querySelector('[data-ship="you"]');
 const yP=[...yShip.querySelectorAll('.pk')].slice(0,youNow.length);
 const yn=document.getElementById('yearnote');
-function setYear(later){yP.forEach((p,i)=>setTimeout(()=>{p.classList.toggle('new',later);p.querySelector('text').innerHTML=lab2(later?youLater[i]:youNow[i])},later?i*120:0))}
+/* Planks flip back and forth on their own, each on its own random timer */
+const yT=[];
+function setPlank(p,i,later){p.classList.toggle('new',later);p.querySelector('text').innerHTML=lab2(later?youLater[i]:youNow[i])}
+function flipLoop(p,i,first){yT[i]=setTimeout(()=>{setPlank(p,i,!p.classList.contains('new'));flipLoop(p,i,false)},first?300+Math.random()*4000:1800+Math.random()*3200)}
+function setFlip(on){yT.forEach(clearTimeout);yT.length=0;if(on)yP.forEach((p,i)=>flipLoop(p,i,true));else yP.forEach((p,i)=>setPlank(p,i,false))}
 
 /* Slide 7: identity planks */
 const IDS=[
@@ -425,7 +430,7 @@ const IDS=[
 const pl=document.getElementById('planks');
 pl.innerHTML=IDS.map(l=>`<p class="plank step">${l.map(([t,n])=>n?`<b>${t}</b>`:t).join('')}</p>`).join('');
 const idSlide=pl.closest('.slide');
-const FN={year:setYear,anim:setAnim};
+const FN={flip:setFlip,anim:setAnim};
 function setStep(x,on){x.classList.toggle('shown',on);if(x.dataset.fn)FN[x.dataset.fn](on)}
 function grp(sl,h){const g=h.dataset.g;return g?[...sl.querySelectorAll(`[data-g="${g}"]`)]:[h]}
 function stepNext(sl){const h=sl.querySelector('.step:not(.shown),.act:not(.shown)');if(!h)return false;grp(sl,h).forEach(x=>setStep(x,true));return true}
