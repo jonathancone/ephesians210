@@ -73,6 +73,8 @@ button{font:inherit;cursor:pointer}
 .btn.hot:hover{background:#ef6a43}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .ask .ask-sub{display:block;font-weight:500;font-size:.62em;margin-top:.45em;line-height:1.3}
+.sameship{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s,transform .5s,visibility .5s}
+.sameship.on{opacity:1;visibility:visible;transform:none}
 .ask{background:var(--foam);color:var(--ink);border-radius:18px;padding:.7em .9em;font-weight:700;font-size:clamp(20px,2vw,34px);line-height:1.2}
 .meter{display:grid;gap:8px}
 .meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
@@ -192,6 +194,7 @@ button{font:inherit;cursor:pointer}
       </div>
       <span class="small" id="cnt">0 parts replaced</span>
     </div>
+    <p class="ask sameship" id="sameship" aria-live="polite">Is this the same ship?</p>
   </div>
   <div class="stack">
     <div class="ship" data-ship="theseus"></div>
@@ -377,8 +380,9 @@ let done=0,timer=null;
 const pct=document.getElementById('pct'),fill=document.getElementById('fill'),pct2=document.getElementById('pct2'),fill2=document.getElementById('fill2'),cnt=document.getElementById('cnt');
 function paint(){
   const left=Math.round(100*(tPlanks.length-done)/tPlanks.length);
+  document.getElementById('sameship').classList.toggle('on',done===tPlanks.length);
   pct.textContent=left+'%';fill.style.width=left+'%';pct2.textContent=(100-left)+'%';fill2.style.width=(100-left)+'%';
-  cnt.textContent=done===tPlanks.length?`All ${done} parts replaced. Same ship?`:`${done} of ${tPlanks.length} parts replaced`;
+  cnt.textContent=done===tPlanks.length?`All ${done} parts replaced.`:`${done} of ${tPlanks.length} parts replaced`;
 }
 function swap(){if(done<tPlanks.length){tPlanks[order[done]].classList.add('new');done++;paint()}}
 /* Auto-replace: starts when the meter is revealed (→), speed set by the slider */
