@@ -126,6 +126,23 @@ button{font:inherit;cursor:pointer}
 .identity .plank{font-size:clamp(16px,min(1.6vw,2.9vh),28px)}
 .identity .planks{gap:clamp(6px,1.1vh,10px)}
 .take .tm span{color:var(--sea)}
+.story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head beats" "call beats";column-gap:clamp(24px,4vw,72px);row-gap:clamp(16px,3vh,36px);align-items:center}
+.story>.stack{grid-area:head;align-self:end}
+.story>.beats{grid-area:beats}
+.story>.ask{grid-area:call;align-self:start}
+.story h2{font-size:clamp(34px,min(4.4vw,8vh),76px)}
+.beats{display:grid;gap:clamp(10px,2.2vh,24px);position:relative}
+.beat::after{content:"";position:absolute;left:calc(clamp(34px,min(2.8vw,5vh),48px)/2 - 1.5px);top:calc(clamp(34px,min(2.8vw,5vh),48px) + 4px);bottom:calc(-1*clamp(10px,2.2vh,24px) - 4px);width:3px;border-radius:2px;background:rgba(245,241,232,.25);opacity:0;transition:opacity .45s}
+.beat:has(+ .beat.shown)::after{opacity:1}
+.beat{position:relative;display:grid;grid-template-columns:clamp(34px,min(2.8vw,5vh),48px) minmax(0,1fr);column-gap:clamp(12px,1.4vw,22px);align-items:start}
+.beat .n{grid-row:span 2;width:100%;aspect-ratio:1;border-radius:50%;background:var(--new);color:var(--seam);font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(16px,min(1.4vw,2.6vh),24px);display:grid;place-items:center;box-shadow:0 0 0 5px var(--sea)}
+.beat .bl{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(20px,min(2vw,3.7vh),36px);line-height:1.1;letter-spacing:-.01em;padding-top:.1em}
+.beat .bt{font-size:clamp(16px,min(1.35vw,2.6vh),24px);line-height:1.35;opacity:.92;margin-top:.15em}
+.beat .bq{font-weight:700;font-style:italic;color:var(--new)}
+.beat .vr{font-size:.78em;opacity:.7;white-space:nowrap}
+.finale h2{font-size:clamp(34px,min(5vw,9vh),88px)}
+.finale .take{gap:.45em;padding:clamp(24px,3vw,52px)}
+.finale .take .tm{font-size:clamp(28px,min(4vw,7.5vh),70px);text-wrap:balance}
 .mission{align-content:safe center}
 .mission h2{max-width:22ch;text-wrap:balance}
 .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:clamp(12px,2vw,32px)}
@@ -162,6 +179,7 @@ button{font:inherit;cursor:pointer}
 .count{font-size:15px;font-weight:700;color:inherit;opacity:.8;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
 @media(max-width:820px){
 .split,.title,.identity{grid-template-columns:minmax(0,1fr)}
+.story{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "beats" "call"}
 .slide{align-content:start}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .three,.also{grid-template-columns:minmax(0,1fr)}
@@ -290,8 +308,44 @@ button{font:inherit;cursor:pointer}
     <div class="farrow step" data-g="m2" aria-hidden="true">→</div>
     <div class="fcard step" data-g="m2"><p class="fl">Mission</p><p class="fq">What are you here for?</p><p class="fa">The good works He prepared.</p></div>
   </div>
-  <div class="take step">
-    <p class="tw first">Each morning, ask God:</p>
+</section>
+
+<section class="slide sea story" data-bg="dark">
+  <div class="stack">
+    <p class="kick">A mission story · 2 Kings 5:1–15</p>
+    <h2>Naaman’s servant girl</h2>
+    <p class="lede">No name. No home. No power. Just a young girl who knew who her God was.</p>
+  </div>
+  <div class="beats">
+      <div class="beat step"><span class="n">1</span><p class="bl">Taken</p><p class="bt">Raiders from an enemy nation carry off a young girl from Israel. She loses her home, her family and her freedom.</p></div>
+      <div class="beat step"><span class="n">2</span><p class="bl">Serving the enemy</p><p class="bt">She becomes a servant to the wife of Naaman, commander of that enemy army. Naaman has leprosy.</p></div>
+      <div class="beat step"><span class="n">3</span><p class="bl">One brave sentence</p><p class="bt"><span class="bq">“If only my master would see the prophet who is in Samaria! He would cure him of his leprosy.”</span> <span class="vr">2 Kings 5:3</span></p></div>
+      <div class="beat step"><span class="n">4</span><p class="bl">Healed</p><p class="bt">Naaman goes to Elisha, washes in the Jordan River seven times and is healed. <span class="bq">“Now I know that there is no God in all the world except in Israel.”</span> <span class="vr">2 Kings 5:15</span></p></div>
+  </div>
+  <p class="ask step">Every plank was taken from her. She still knew whose she was.<span class="ask-sub">Her mission was one brave sentence.</span></p>
+</section>
+
+<section class="slide sea story" data-bg="dark">
+  <div class="stack">
+    <p class="kick">A mission story · Acts 9:10–19</p>
+    <h2>Ananias</h2>
+    <p class="lede">An ordinary follower of Jesus, handed the scariest assignment in town.</p>
+  </div>
+  <div class="beats">
+      <div class="beat step"><span class="n">1</span><p class="bl">The call</p><p class="bt">God tells Ananias to go to a house on Straight Street and pray for a man named Saul.</p></div>
+      <div class="beat step"><span class="n">2</span><p class="bl">“But Lord…”</p><p class="bt">Saul has been arresting followers of Jesus. <span class="bq">“I have heard many reports about this man and all the harm he has done.”</span> <span class="vr">Acts 9:13</span></p></div>
+      <div class="beat step"><span class="n">3</span><p class="bl">He goes anyway</p><p class="bt">God says, <span class="bq">“Go! This man is my chosen instrument.”</span> Ananias walks in, puts his hands on Saul and calls him <span class="bq">“Brother Saul.”</span> <span class="vr">Acts 9:15–17</span></p></div>
+      <div class="beat step"><span class="n">4</span><p class="bl">Scales fall</p><p class="bt">Something like scales falls from Saul’s eyes. He can see again, and he is baptized. Saul becomes Paul, the man who later wrote Ephesians.</p></div>
+  </div>
+  <p class="ask step">His mission was scary. He went anyway.<span class="ask-sub">And the man he prayed for wrote Ephesians 2:10.</span></p>
+</section>
+
+<section class="slide sea finale" data-bg="dark">
+  <div class="stack">
+    <p class="kick">You are God’s handiwork, made for a mission.</p>
+    <h2>Each morning, ask God:</h2>
+  </div>
+  <div class="take">
     <p class="tm"><span>“What is my mission today?”</span></p>
     <p class="tm"><span>“What are the good works I’m here for?”</span></p>
   </div>
