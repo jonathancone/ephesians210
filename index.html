@@ -147,14 +147,10 @@ button{font:inherit;cursor:pointer}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
 .nav>*{pointer-events:auto}
 .nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,32,46,.55);color:#fff;font-size:20px;line-height:1}
-.nav .notesbtn{width:auto;border-radius:99px;padding:0 16px;font-size:15px;font-weight:700}
 .dots{display:flex;gap:8px;margin-left:auto;margin-right:auto}
 .dots i{width:10px;height:10px;border-radius:50%;background:rgba(20,32,46,.35);transition:background .3s,transform .3s}
 .dots i.on{background:var(--terra);transform:scale(1.3)}
 .count{font-size:15px;font-weight:700;color:inherit;opacity:.8;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
-.notes{position:fixed;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:6;background:#101a26;color:#f5f1e8;border-radius:18px;padding:18px 22px;font-size:17px;line-height:1.5;max-height:40vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.notes b{color:var(--new)}
-aside{display:none}
 @media(max-width:820px){
 .split,.title,.identity{grid-template-columns:minmax(0,1fr)}
 .slide{align-content:start}
@@ -176,7 +172,6 @@ aside{display:none}
     <p class="lede">A puzzle about an old ship and <b class="tref">Ephesians 2:10</b></p>
   </div>
   <div class="ship" data-ship="hero"></div>
-  <aside><b>About 30 sec.</b> Welcome everyone. Tonight's question is a big one: who are you, really? And who gets to decide? Your friends? Your grades? You? And what were you made for? We're going to start with a puzzle people have argued about for over 2,000 years. It's about a boat.</aside>
 </section>
 
 <section class="slide sea split" data-bg="dark">
@@ -201,7 +196,6 @@ aside{display:none}
       <button class="btn ghost" id="reset1">Start over</button>
     </div>
   </div>
-  <aside><b>About 3 min.</b> Start by explaining what a thought experiment is: a made-up situation you work through in your head to test an idea. Nobody has to build the ship. We just imagine it and see what our gut says. Philosophers have argued about this one for almost 2,000 years. Then tell the story. Press → to show the "Raise your hand" prompt, then → again to bring up the parts meter and buttons. Click "Replace a part" slowly, a few times, and ask them to raise a hand the moment they think it's no longer the same ship. Then hit "Replace them all." Ask two or three people why they raised their hand when they did. The sails, mast and railing get replaced too, so nobody can say the sails are what make it the same ship. There's no wrong answer. You just want them thinking about what makes something "itself."</aside>
 </section>
 
 <section class="slide sea" data-bg="dark">
@@ -222,7 +216,6 @@ aside{display:none}
   <div class="votehead">
     <h3>Which one is the real Ship of Theseus?</h3>
   </div>
-  <aside><b>About 2 min.</b> Say: "About 400 years ago, a philosopher named Thomas Hobbes added a twist." (He wrote it in <i>De Corpore</i>, 1655.) Press → to rebuild Ship B from the old parts. Take a quick hand vote: Ship A, Ship B, both, or neither? Ask one person from each side to defend their answer. Let it get a little lively, then move on.</aside>
 </section>
 
 <section class="slide sea" data-bg="dark">
@@ -236,7 +229,6 @@ aside{display:none}
     <div class="card"><span class="q">The ship</span><span>If it could talk, it would pick for itself.</span></div>
     <div class="card flip act" id="builder"><span class="back" aria-hidden="true">?</span><span class="front"><span class="q">The builder</span><span>The one who made it, named it, and knows what it's for.</span></span></div>
   </div>
-  <aside><b>About 1–2 min.</b> Walk through the first three. The crowd changes its mind. Planks rot. A ship can't talk. Then press → to flip the last card: the builder. The one who made the ship gets to say what it is and what it's for. Hold onto that.</aside>
 </section>
 
 <section class="slide sea split" data-bg="dark">
@@ -246,7 +238,6 @@ aside{display:none}
     <p class="small step" data-g="y" id="yearnote">If you are your planks, you're a different person every year. So who decides who you really are?</p>
   </div>
   <div class="ship act" data-g="y" data-fn="year" data-ship="you"></div>
-  <aside><b>About 1–2 min.</b> Read a few of the planks. These are the things we build our identity on. Press → for "one year later." Every plank flipped. Some got better, some got worse, some just changed: the starter got benched, the kid who was failing made straight A's, the funny kid went quiet. Good or bad isn't the point. Circumstances change. If who you are depends on your planks, you never stay the same person for long. So who gets to decide who you are?</aside>
 </section>
 
 <section class="slide sea" data-bg="dark">
@@ -266,7 +257,6 @@ aside{display:none}
     <p>The Builder decides who you are. Not the crowd, and not your planks.</p>
     <p>He doesn’t just watch the ship, either. He’s the one fixing the rotten planks. “If anyone is in Christ, the new creation has come: The old has gone, the new is here!” <span class="small">2 Corinthians 5:17</span></p>
   </div>
-  <aside><b>About 2–3 min.</b> Read the verse out loud. "Handiwork" is the Greek word poiēma, where we get "poem." You're God's crafted work of art. Connect it back: the builder decides, so God decides who you are. Then 2 Corinthians 5:17: God isn't standing on the dock watching. He's rebuilding us, and as He does, we become more ourselves, not less.</aside>
 </section>
 
 <section class="slide sea split identity" data-bg="dark">
@@ -276,7 +266,6 @@ aside{display:none}
     <p class="small">Ephesians 2:10 (NIV)</p>
   </div>
   <div class="planks" id="planks"></div>
-  <aside><b>About 2–3 min.</b> Press → to lay down each statement one at a time. Pause on each one, or have the group read it out loud together. Call back to "You're a ship too": those planks changed in a year. These don't, because God put them there. End on the last plank: "created for good works God prepared in advance." That's what they're here for, and the next slide calls it their mission.</aside>
 </section>
 
 <section class="slide sea mission" data-bg="dark">
@@ -292,18 +281,15 @@ aside{display:none}
   <div class="take step">
     <p class="tm">Each morning, ask God: <span>“What’s my mission today?”</span></p>
   </div>
-  <aside><b>About 1–2 min.</b> Bridge from the last plank: "God prepared good works in advance for you. So what are you here for? Those good works. And what you're here for has a name: your mission." Press → for identity: "Who are you? God's handiwork." That answers the question we started with. Press → for mission: "What are you here for? The good works He prepared." Identity comes first, and mission flows from it, just like the ship: only the builder knows what it's for. They don't have to invent a purpose or earn one. God already prepared the good works. Press → for the closing challenge: each morning this week, ask God what today's mission is, then go do it. Give them a few seconds of quiet, then close in prayer.</aside>
 </section>
 
 </main>
 
-<div class="notes" id="notes" hidden></div>
 <nav class="nav" aria-label="Slides">
   <button id="prev" aria-label="Previous slide">←</button>
   <button id="next" aria-label="Next slide">→</button>
   <div class="dots" id="dots"></div>
   <span class="count" id="count"></span>
-  <button class="notesbtn" id="notesbtn" aria-pressed="false">Notes</button>
 </nav>
 
 <script>
@@ -425,7 +411,7 @@ function stepAll(sl,on){sl.querySelectorAll('.step,.act').forEach(x=>{if(x.class
 
 /* Deck navigation */
 const slides=[...document.querySelectorAll('.slide')];
-const dots=document.getElementById('dots'),count=document.getElementById('count'),notes=document.getElementById('notes'),nb=document.getElementById('notesbtn');
+const dots=document.getElementById('dots'),count=document.getElementById('count');
 dots.innerHTML=slides.map(()=>'<i></i>').join('');
 const di=[...dots.children];
 let cur=-1;
@@ -437,7 +423,6 @@ function go(n){
   const light=slides[n].dataset.bg==='light';
   document.querySelector('.nav').style.color=light?'#14202e':'#f5f1e8';
   di.forEach(d=>d.style.background=d.classList.contains('on')?'':(light?'rgba(20,32,46,.3)':'rgba(245,241,232,.4)'));
-  const a=slides[n].querySelector('aside');notes.innerHTML=a?a.innerHTML:'';
   try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}
 }
 function fromHash(){const m=location.hash.match(/^#slide-(\d+)$/);return m?+m[1]-1:0}
@@ -445,7 +430,6 @@ function prev(){if(!stepPrev(slides[cur])&&cur>0){stepAll(slides[cur-1],true);go
 document.getElementById('prev').onclick=prev;
 function next(){if(!stepNext(slides[cur])&&cur<slides.length-1){stepAll(slides[cur+1],false);go(cur+1)}}
 document.getElementById('next').onclick=next;
-nb.onclick=()=>{notes.hidden=!notes.hidden;nb.setAttribute('aria-pressed',!notes.hidden)};
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const onBtn=e.target.closest&&e.target.closest('button');
@@ -454,7 +438,6 @@ addEventListener('keydown',e=>{
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home')go(0);
   else if(e.key==='End')go(slides.length-1);
-  else if(e.key==='n'||e.key==='N')nb.click();
   else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}}
 });
 let tx=null;
